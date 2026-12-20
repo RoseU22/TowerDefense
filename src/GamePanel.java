@@ -4,12 +4,17 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class GamePanel extends JPanel implements ActionListener{
+    public static final int MAP_WIDTH = GameMap.COLS * GameMap.TILE_SIZE;
+    public static final int MAP_HEIGTH = GameMap.ROWS * GameMap.TILE_SIZE;
+
     private Timer timer;
+    private GameMap map;
 
     public GamePanel(){
-        setPreferredSize(new Dimension(750, 500));
-        setBackground(new Color(80, 150, 64));
+        setPreferredSize(new Dimension(MAP_WIDTH, MAP_HEIGTH));
         setFocusable(true);
+
+        map = new GameMap();
 
         timer = new Timer(16, this);
         timer.start();
@@ -31,7 +36,7 @@ public class GamePanel extends JPanel implements ActionListener{
         Graphics2D g2 = (Graphics2D) g;
         
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setColor(Color.WHITE);
-        g2.drawString("Tower Defense", 20, 30);
+        
+        map.draw(g2);
     }
 }
